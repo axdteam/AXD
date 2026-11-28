@@ -1269,7 +1269,7 @@ section,
 
 @media (max-width: 1199px) {
   #hero.hero {
-    min-height: auto;
+    min-height: 0;
     padding: 116px 0 68px;
   }
 }
