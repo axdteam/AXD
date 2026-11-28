@@ -1,0 +1,16 @@
+{
+  "name": "AXD Enterprise Solutions",
+  "short_name": "AXD",
+  "description": "AXD Enterprise Solutions (AgentX Dynamics) — AI Agents, Workflow Automation, Cloud & Software Engineering.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "assets/img/favicon.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    }
+  ]
+}

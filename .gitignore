@@ -1,0 +1,22 @@
+# OS & template junk
+.DS_Store
+**/.DS_Store
+Thumbs.db
+desktop.ini
+assets/vendor/bootstrap/css/prb.txt
+
+# Editor / IDE local files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local environment & logs
+.env
+.env.*
+*.log
+
+# Dependencies / build caches (if added later)
+node_modules/
+dist/
+build/
