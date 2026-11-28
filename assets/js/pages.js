@@ -605,6 +605,19 @@
     return "page.html?topic=" + encodeURIComponent(topic);
   }
 
+  function safeHref(url) {
+    const val = String(url || "").trim();
+    if (
+      val.indexOf("https://") === 0 ||
+      val.indexOf("mailto:") === 0 ||
+      val.indexOf("page.html?") === 0 ||
+      val.indexOf("index.html") === 0
+    ) {
+      return val;
+    }
+    return "index.html";
+  }
+
   function setMeta(selector, attr, value) {
     const el = document.querySelector(selector);
     if (el) el.setAttribute(attr, value);
@@ -690,7 +703,7 @@
       const cards = group.keys.map((key) => {
         const item = pages[key];
         if (!item) return "";
-        const href = item.externalUrl ? item.externalUrl : linkFor(key);
+        const href = safeHref(item.externalUrl ? item.externalUrl : linkFor(key));
         const targetAttrs = item.externalUrl ? ' target="_blank" rel="noopener noreferrer"' : "";
         return '<div class="col-lg-4 col-md-6"><a class="page-related-card" href="' + escapeHtml(href) + '"' + targetAttrs + '>' +
           '<i class="bi ' + escapeHtml(item.icon) + '" aria-hidden="true"></i><h3>' + escapeHtml(item.title) + '</h3>' +
@@ -749,7 +762,7 @@
     const relatedPages = page.related.map((key) => {
       const related = pages[key];
       if (!related) return "";
-      const href = related.externalUrl ? related.externalUrl : linkFor(key);
+      const href = safeHref(related.externalUrl ? related.externalUrl : linkFor(key));
       const targetAttrs = related.externalUrl ? ' target="_blank" rel="noopener noreferrer"' : "";
       return '<div class="col-lg-4 col-md-6"><a class="page-related-card" href="' + escapeHtml(href) + '"' + targetAttrs + '>' +
         '<i class="bi ' + escapeHtml(related.icon) + '" aria-hidden="true"></i><h3>' + escapeHtml(related.title) + '</h3>' +
@@ -808,7 +821,7 @@
       }).join("") + '</div></div></section>'
     ) : "";
 
-    const action = page.action || "index.html#contact";
+    const action = safeHref(page.action || "index.html#contact");
     const actionLabel = page.actionLabel || "Talk to our team";
     const actionTarget = page.actionExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
     const overviewImage = page.image || "assets/img/hero-bg1.png";

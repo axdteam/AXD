@@ -1,13 +1,16 @@
 FROM nginx:1.27-alpine
 
-# Install curl so Coolify / Docker HTTP healthchecks succeed reliably
-RUN apk add --no-cache curl
+# Patch base packages and install curl for Coolify / Docker HTTP healthchecks
+RUN apk upgrade --no-cache && apk add --no-cache curl
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 WORKDIR /usr/share/nginx/html
 COPY index.html page.html 404.html robots.txt sitemap.xml site.webmanifest ./
 COPY assets ./assets
+
+# Enforce read-only permissions on served static files
+RUN chmod -R a+rX,go-w /usr/share/nginx/html
 
 EXPOSE 80 3000
 

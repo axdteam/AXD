@@ -62,9 +62,11 @@
   document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
     navmenu.addEventListener('click', function(e) {
       e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      if (this.parentNode.nextElementSibling) {
-        this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
+      const parent = this.parentNode;
+      if (!parent || !parent.classList) return;
+      parent.classList.toggle('active');
+      if (parent.nextElementSibling) {
+        parent.nextElementSibling.classList.toggle('dropdown-active');
       }
       e.stopImmediatePropagation();
     });
@@ -142,13 +144,15 @@
    */
   if (typeof imagesLoaded !== 'undefined' && typeof Isotope !== 'undefined') {
     document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
+      const container = isotopeItem.querySelector('.isotope-container');
+      if (!container) return;
       const layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
       const filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
       const sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
 
       let initIsotope;
-      imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-        initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
+      imagesLoaded(container, function() {
+        initIsotope = new Isotope(container, {
           itemSelector: '.isotope-item',
           layoutMode: layout,
           filter: filter,
@@ -209,6 +213,19 @@
   }
 
   /**
+   * Safely resolve an element by URL hash without selector-injection errors
+   */
+  function getElementByHash(hash) {
+    if (!hash || hash === '#') return null;
+    try {
+      const id = decodeURIComponent(hash.slice(1));
+      return id ? document.getElementById(id) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
    * Init swiper sliders (if loaded)
    */
   function initSwiper() {
@@ -216,7 +233,12 @@
     document.querySelectorAll('.init-swiper').forEach(function(swiperElement) {
       const configEl = swiperElement.querySelector('.swiper-config');
       if (!configEl) return;
-      const config = JSON.parse(configEl.innerHTML.trim());
+      let config;
+      try {
+        config = JSON.parse(configEl.innerHTML.trim());
+      } catch {
+        return;
+      }
       if (swiperElement.classList.contains('swiper-tab') && typeof initSwiperWithCustomPagination === 'function') {
         initSwiperWithCustomPagination(swiperElement, config);
       } else {
@@ -232,7 +254,7 @@
    */
   window.addEventListener('load', function() {
     if (window.location.hash) {
-      const section = document.querySelector(window.location.hash);
+      const section = getElementByHash(window.location.hash);
       if (section) {
         setTimeout(() => {
           const scrollMarginTop = parseInt(getComputedStyle(section).scrollMarginTop, 10) || 0;
@@ -251,9 +273,13 @@
   const currentTopic = new URLSearchParams(window.location.search).get('topic');
   if (currentTopic) {
     document.querySelectorAll('#navmenu a[href*="?topic="]').forEach((link) => {
-      const linkTopic = new URL(link.href, window.location.origin).searchParams.get('topic');
-      if (linkTopic === currentTopic) {
-        link.classList.add('active');
+      try {
+        const linkTopic = new URL(link.href, window.location.origin).searchParams.get('topic');
+        if (linkTopic === currentTopic) {
+          link.classList.add('active');
+        }
+      } catch {
+        // Ignore malformed URLs
       }
     });
   }
@@ -266,7 +292,7 @@
   function navmenuScrollspy() {
     navmenulinks.forEach(navmenulink => {
       if (!navmenulink.hash) return;
-      const section = document.querySelector(navmenulink.hash);
+      const section = getElementByHash(navmenulink.hash);
       if (!section) return;
       const position = window.scrollY + 200;
       if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
