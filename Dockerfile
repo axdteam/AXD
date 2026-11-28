@@ -1,0 +1,17 @@
+FROM nginx:1.27-alpine
+
+# Install curl so Coolify / Docker HTTP healthchecks succeed reliably
+RUN apk add --no-cache curl
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+WORKDIR /usr/share/nginx/html
+COPY index.html page.html 404.html robots.txt sitemap.xml site.webmanifest ./
+COPY assets ./assets
+
+EXPOSE 80
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:80/health >/dev/null || exit 1
+
+CMD ["nginx", "-g", "daemon off;"]
