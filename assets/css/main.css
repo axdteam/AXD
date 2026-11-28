@@ -1143,7 +1143,6 @@ section,
   width: 100%;
   min-height: 100vh;
   position: relative;
-  isolation: isolate;
   padding: 120px 0 70px;
   display: flex;
   align-items: center;
@@ -1224,6 +1223,11 @@ section,
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
+#hero .sign-up-form:focus-within {
+  border-color: var(--accent-color);
+  box-shadow: 0 4px 18px rgba(var(--accent-rgb), 0.18);
+}
+
 #hero .sign-up-form input[type="email"] {
   flex: 1;
   width: 100%;
@@ -1232,7 +1236,7 @@ section,
   color: #111111;
   background: #ffffff;
   border: 0;
-  outline: none;
+  outline: 0;
   box-shadow: none;
   font-size: 15px;
 }
@@ -1325,7 +1329,7 @@ section,
   height: auto;
   transition: 0.3s;
   opacity: 0.5;
-  filter: grayscale(100);
+  filter: grayscale(100%);
 }
 
 .clients .client-logo img:hover {
@@ -2053,7 +2057,6 @@ section,
 }
 
 .testimonials .testimonial-item {
-  box-sizing: content-box;
   min-height: 200px;
   position: relative;
   margin: 30px;
@@ -2186,7 +2189,6 @@ section,
   color: var(--accent-color);
 }
 
-.contact-form-card,
 .contact .php-email-form {
   background: rgba(var(--default-rgb), 0.04);
   padding: 30px;
@@ -2194,7 +2196,6 @@ section,
   border-radius: 8px;
 }
 
-.contact-form-card .form-control,
 .contact .php-email-form .form-control {
   font-size: 14px;
   padding: 11px 15px;
@@ -2205,12 +2206,10 @@ section,
   border-color: rgba(var(--default-rgb), 0.18);
 }
 
-.contact-form-card .form-control:focus,
 .contact .php-email-form .form-control:focus {
   border-color: var(--accent-color);
 }
 
-.contact-form-card .btn-submit,
 .contact .php-email-form button[type="submit"] {
   background: var(--accent-color);
   color: var(--contrast-color);
@@ -2222,21 +2221,12 @@ section,
   font-weight: 600;
 }
 
-.contact-form-card .btn-submit:hover,
 .contact .php-email-form button[type="submit"]:hover {
   background: rgba(var(--accent-rgb), 0.85);
 }
 
-.contact-direct-links {
-  margin-top: 14px;
-  margin-bottom: 0;
-  font-size: 14px;
-  color: rgba(var(--default-rgb), 0.75);
-}
-
 @media (max-width: 575px) {
   .contact .info-item,
-  .contact-form-card,
   .contact .php-email-form {
     padding: 22px;
   }
