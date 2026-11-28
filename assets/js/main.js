@@ -135,9 +135,66 @@
   /**
    * Initiate Pure Counter (if loaded)
    */
-  if (typeof PureCounter !== 'undefined') {
-    new PureCounter();
+  function initPureCounter() {
+    if (typeof PureCounter !== 'undefined') {
+      new PureCounter();
+    }
   }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPureCounter);
+  } else {
+    initPureCounter();
+  }
+
+  /**
+   * Handle static forms cleanly without PHP backend 404s
+   */
+  document.querySelectorAll('form.axd-static-form').forEach((form) => {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const errorBox = form.querySelector('.error-message');
+      const sentBox = form.querySelector('.sent-message');
+      if (errorBox) {
+        errorBox.textContent = '';
+        errorBox.classList.remove('d-block');
+      }
+      if (sentBox) {
+        sentBox.classList.remove('d-block');
+      }
+
+      if (!form.checkValidity()) {
+        if (errorBox) {
+          errorBox.textContent = 'Please fill in all required fields with valid information.';
+          errorBox.classList.add('d-block');
+        }
+        form.reportValidity();
+        return;
+      }
+
+      const data = new FormData(form);
+      const email = String(data.get('email') || '').trim();
+      const name = String(data.get('name') || '').trim();
+      const subjectInput = String(data.get('subject') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      let mailSubject = 'AXD Website Subscription Request';
+      let mailBody = 'Subscriber email: ' + email;
+      if (subjectInput || message || name) {
+        mailSubject = subjectInput || 'AXD Website Inquiry';
+        mailBody = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+      }
+
+      if (sentBox) {
+        sentBox.classList.add('d-block');
+      }
+      window.location.href =
+        'mailto:info@axd.ltd?subject=' +
+        encodeURIComponent(mailSubject) +
+        '&body=' +
+        encodeURIComponent(mailBody);
+      form.reset();
+    });
+  });
 
   /**
    * Init isotope layout and filters (if loaded)

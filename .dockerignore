@@ -12,15 +12,11 @@ assets/vendor/glightbox
 assets/vendor/imagesloaded
 assets/vendor/isotope-layout
 assets/vendor/php-email-form
-assets/vendor/purecounter
-assets/vendor/swiper
 assets/vendor/**/*.map
 assets/vendor/bootstrap/css/prb.txt
-assets/img/clients
-assets/img/testimonials
 assets/img/portfolio
 assets/img/team
 assets/img/masonry-portfolio
 assets/img/features-light-1.jpg
 assets/img/features-light-2.jpg
-assets/img/features-light-3.jpg
+assets/img/hero-bg.jpg
