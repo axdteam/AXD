@@ -197,6 +197,25 @@
   });
 
   /**
+   * Ensure background hero video plays inline on mobile browsers without triggering static HTML compat warnings
+   */
+  const heroVideo = document.querySelector('#hero .hero-video');
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.playsInline = true;
+    heroVideo.setAttribute('playsinline', '');
+    heroVideo.setAttribute('webkit-playsinline', '');
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion && heroVideo.paused && typeof heroVideo.play === 'function') {
+      const playPromise = heroVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    }
+  }
+
+  /**
    * Init isotope layout and filters (if loaded)
    */
   if (typeof imagesLoaded !== 'undefined' && typeof Isotope !== 'undefined') {
