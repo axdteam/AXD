@@ -485,7 +485,7 @@
     demo: {
       title: "Request an AgentX Workflow Walkthrough",
       eyebrow: "See what's possible with AgentX",
-      description: "Bring one repetitive business task. Explore how to design and test an AI workflow in AgentX, and where human review should fit. To request a walkthrough, email support@agentx.lt.",
+      description: "Bring one repetitive business task. Explore how to design and test an AI workflow in AgentX, and where human review should fit. To request a walkthrough, email support@axd.ltd.",
       icon: "bi-play-circle",
       image: "assets/img/hero-bg1.png",
       imageAlt: "AXD product and automation illustration",
@@ -497,7 +497,7 @@
         "For other AXD product enquiries, choose Get an Appointment."
       ],
       related: ["agentx", "products-platforms", "ai-agents-automation", "business-automations", "appointment"],
-      action: "mailto:support@agentx.lt?subject=AgentX%20workflow%20walkthrough",
+      action: "mailto:support@axd.ltd?subject=AgentX%20workflow%20walkthrough",
       actionLabel: "Email to request a walkthrough"
     },
     appointment: {
