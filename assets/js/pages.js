@@ -513,7 +513,7 @@
         "Flexible engagement options—from focused projects to dedicated teams."
       ],
       related: ["about", "what-we-do", "industries"],
-      action: "mailto:info@axd.ltd?subject=Appointment%20with%20AXD",
+      action: "mailto:support@axd.ltd?subject=Appointment%20with%20AXD",
       actionLabel: "Contact AXD"
     },
     partner: {
@@ -526,10 +526,10 @@
       highlights: [
         "Collaborative delivery partnerships across AI, automation, cloud, and custom software.",
         "Shared commitment to practical execution and reliable client outcomes.",
-        "Direct coordination with our Visakhapatnam team via info@axd.ltd."
+        "Direct coordination with our Visakhapatnam team via support@axd.ltd."
       ],
       related: ["about", "technologies", "what-we-do"],
-      action: "mailto:info@axd.ltd?subject=AXD%20Partnership",
+      action: "mailto:support@axd.ltd?subject=AXD%20Partnership",
       actionLabel: "Discuss a partnership"
     },
     "refund-policy": {
@@ -829,6 +829,9 @@
     const overviewImage = page.image || "assets/img/hero-bg1.png";
     const overviewAlt = page.imageAlt || "AXD SmartAssist enterprise technology illustration";
     const overviewDims = getImageDimensions(overviewImage);
+    const actionTopic = ["demo", "appointment", "partner", "refund-policy", "careers"].includes(topicKey);
+    const overviewTitle = topicKey === "refund-policy" ? "Refund eligibility and support" : topicKey === "careers" ? "Explore opportunities" : actionTopic ? "What to expect" : "How AXD can help";
+    const showApproach = ["about", "what-we-do", "technologies"].includes(topicKey);
 
     const container = document.querySelector("#page-content");
     if (!container) return;
@@ -842,26 +845,26 @@
       '</ol></div></nav></section>' +
       featuredProductHtml +
       '<section class="page-overview section"><div class="container"><div class="row gy-4 align-items-center">' +
-      '<div class="col-lg-6"><div class="page-overview-image"><img src="' + escapeHtml(overviewImage) + '" alt="' + escapeHtml(overviewAlt) + '" class="img-fluid" width="' + overviewDims.width + '" height="' + overviewDims.height + '" decoding="async"></div></div>' +
-      '<div class="col-lg-6"><div class="page-overview-copy"><span class="page-kicker">A smarter way forward</span>' +
-      '<h2>Technology that solves real business challenges.</h2><p>' + escapeHtml(page.description) + '</p>' +
+      (actionTopic ? '' : '<div class="col-lg-6"><div class="page-overview-image"><img src="' + escapeHtml(overviewImage) + '" alt="' + escapeHtml(overviewAlt) + '" class="img-fluid" width="' + overviewDims.width + '" height="' + overviewDims.height + '" loading="lazy" decoding="async"></div></div>') +
+      '<div class="' + (actionTopic ? 'col-lg-9 mx-auto' : 'col-lg-6') + '"><div class="page-overview-copy"><span class="page-kicker">' + (actionTopic ? 'Details' : 'A smarter way forward') + '</span>' +
+      '<h2>' + escapeHtml(overviewTitle) + '</h2>' +
       highlightsHtml +
-      '<a class="read-more" href="index.html#contact"><span>Let’s connect</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>' +
+      '<a class="read-more" href="' + escapeHtml(action) + '"' + actionTarget + '><span>' + escapeHtml(actionLabel) + '</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>' +
       '</div></div></div></div></section>' +
       resources +
-      '<section class="page-features section light-background"><div class="container section-title">' +
+      (showApproach ? '<section class="page-features section light-background"><div class="container section-title">' +
       '<h2>Designed around your goals</h2><p>Practical expertise, thoughtful delivery and technology focused on making a difference.</p></div>' +
       '<div class="container"><div class="row gy-4">' + featureItems + '</div></div></section>' +
       '<section class="page-approach section"><div class="container section-title">' +
       '<h2>From challenge to progress</h2><p>A collaborative approach that keeps business outcomes and people in focus.</p></div>' +
-      '<div class="container"><div class="row gy-4">' + approachItems + '</div></div></section>' +
+      '<div class="container"><div class="row gy-4">' + approachItems + '</div></div></section>' : "") +
       '<section class="page-related section light-background"><div class="container section-title">' +
       '<h2>Explore more</h2><p>Discover related AXD capabilities and areas of expertise.</p></div>' +
       '<div class="container"><div class="row gy-4">' + relatedPages + '</div></div></section>' +
-      '<section class="page-cta section dark-background"><div class="container"><div class="row align-items-center gy-3">' +
+      (!actionTopic ? '<section class="page-cta section dark-background"><div class="container"><div class="row align-items-center gy-3">' +
       '<div class="col-lg-8"><h2>Let’s create what’s next.</h2><p>Connect with AXD to discuss your goals and find a practical way forward.</p></div>' +
       '<div class="col-lg-4 text-lg-end"><a class="cta-btn" href="index.html#contact">Contact AXD</a></div>' +
-      '</div></div></section>';
+      '</div></div></section>' : "");
   }
 
   const params = new URLSearchParams(window.location.search);
