@@ -8,7 +8,7 @@ Official website for **AXD Enterprise Solutions** (**AgentX Dynamics**) — prac
 
 ## Structure
 
-- [index.html](index.html) — Main landing page (hero video showcase, client partners, About AXD, delivery metrics, services, 12 industry solution cards, careers, Why AXD FAQ, testimonials carousel, and contact form).
+- [index.html](index.html) — Main landing page (hero video showcase, client partners, About AXD, AgentX workflow walkthrough, services, 12 industry solution cards, careers, Why AXD FAQ, and contact form).
 - [page.html](page.html) & [assets/js/pages.js](assets/js/pages.js) — Dynamic solutions directory and 35 dedicated topic pages (`?topic=<slug>`) with Schema.org JSON-LD metadata and canonical URL management.
 - [404.html](404.html) — Branded `noindex, follow` fallback page.
 - [assets/css/main.css](assets/css/main.css) & [assets/js/main.js](assets/js/main.js) — Responsive styles, navigation/dropdowns, safe hash scrolling, AOS/PureCounter/Swiper initialization, and client-side form handling.
