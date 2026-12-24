@@ -483,20 +483,22 @@
       actionLabel: "Introduce yourself"
     },
     demo: {
-      title: "Get a Demo",
-      eyebrow: "See what's possible",
-      description: "Tell us what you are looking to improve and the AXD team can help you explore a relevant solution, product or platform for your business.",
+      title: "Request an AgentX Workflow Walkthrough",
+      eyebrow: "See what's possible with AgentX",
+      description: "Bring one repetitive business task. Explore how to design and test an AI workflow in AgentX, and where human review should fit. To request a walkthrough, email support@agentx.lt.",
       icon: "bi-play-circle",
       image: "assets/img/hero-bg1.png",
-      imageAlt: "AXD SmartAssist live product demonstration preview",
+      imageAlt: "AXD product and automation illustration",
       highlights: [
-        "Tailored walkthrough of AXD SmartAssist, AI Agents, CRM, ERP, or custom automation.",
-        "Focused discussion mapped to your actual business workflows and objectives.",
-        "Clear next steps on scope, architecture, and practical rollout."
+        "Describe the business task and the tools involved.",
+        "Explore a visual workflow with AI agents and review steps where appropriate.",
+        "Discuss a practical next step for a possible implementation.",
+        "Please do not share credentials or confidential customer information.",
+        "For other AXD product enquiries, choose Get an Appointment."
       ],
-      related: ["products-platforms", "ai-agents-automation", "business-automations"],
-      action: "mailto:info@axd.ltd?subject=AXD%20Product%20Demo",
-      actionLabel: "Request a demo"
+      related: ["agentx", "products-platforms", "ai-agents-automation", "business-automations", "appointment"],
+      action: "mailto:support@agentx.lt?subject=AgentX%20workflow%20walkthrough",
+      actionLabel: "Email to request a walkthrough"
     },
     appointment: {
       title: "Get an Appointment",
