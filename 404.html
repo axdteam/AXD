@@ -12,44 +12,26 @@
   <link href="assets/img/favicon.png" rel="apple-touch-icon">
   <link href="site.webmanifest" rel="manifest">
 
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261224-axd" rel="stylesheet">
 </head>
 
-<body class="inner-page">
+<body class="inner-page axd-modern">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid position-relative d-flex align-items-center justify-content-between page-header-inner">
-      <a href="index.html" class="page-brand" aria-label="AXD Enterprise Solutions home">
-        <img src="assets/img/logo.png" alt="AXD Enterprise Solutions logo" width="85" height="55">
-      </a>
-
-      <nav id="navmenu" class="navmenu" aria-label="Main navigation">
-        <ul>
-          <li><a href="page.html?topic=industries">Industries</a></li>
-          <li><a href="page.html?topic=technologies">Technologies</a></li>
-          <li><a href="page.html?topic=knowledge-center">AXD Knowledge Center</a></li>
-          <li><a href="page.html?topic=what-we-do">What We Do</a></li>
-          <li><a href="https://www.agentx.lt" target="_blank" rel="noopener noreferrer">AgentX</a></li>
-          <li><a href="page.html?topic=careers">Careers</a></li>
-        </ul>
-        <button type="button" class="mobile-nav-toggle d-xl-none" aria-label="Toggle navigation" aria-expanded="false">
-          <i class="bi bi-list" aria-hidden="true"></i>
-        </button>
-      </nav>
-
-      <div class="page-header-actions">
-        <a class="btn-getstarted" href="page.html?topic=appointment">Get Appointment</a>
-        <a class="btn-getstarted" href="page.html?topic=demo">Get Demo</a>
-      </div>
-    </div>
-  </header>
+  <header id="header" class="header fixed-top">
+  <div class="axd-shell axd-header-inner">
+    <a href="index.html" class="page-brand axd-brand" aria-label="AXD Enterprise Solutions home">
+      <img src="assets/img/logo.png" alt="AXD" width="88" height="36"><span>Enterprise<br>Solutions</span>
+    </a>
+    <nav id="navmenu" class="navmenu" aria-label="Main navigation">
+      <ul id="axd-nav-links"><li><a href="index.html#services">Services</a></li><li><a href="index.html#agentx-walkthrough">AgentX</a></li><li><a href="page.html?topic=industries">Industries</a></li><li><a href="page.html?topic=knowledge-center">Insights</a></li><li><a href="page.html?topic=about">Company</a></li><li><a href="page.html">All solutions</a></li></ul>
+      <button type="button" class="mobile-nav-toggle d-xl-none" aria-label="Toggle navigation" aria-expanded="false" aria-controls="axd-nav-links"><i class="bi bi-list" aria-hidden="true"></i></button>
+    </nav>
+    <div class="page-header-actions"><a href="page.html?topic=appointment" class="btn-getstarted axd-primary">Talk to AXD <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+  </div>
+</header>
 
   <main class="main" id="main-content">
     <section class="page-title">
@@ -77,53 +59,17 @@
     </section>
   </main>
 
-  <footer id="footer" class="footer position-relative light-background">
-    <h2 class="visually-hidden">Site Links &amp; Contact Information</h2>
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-5 col-md-12 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center" aria-label="AXD Enterprise Solutions home">
-            <img src="assets/img/logo.png" alt="AXD Enterprise Solutions logo" width="112" height="40" loading="lazy" decoding="async">
-          </a>
-          <p>We engineer intelligent digital products, AI agents and scalable software that turn complex business challenges into measurable growth.</p>
-        </div>
-        <div class="col-lg-2 col-6 footer-links">
-          <h3>Company</h3>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="page.html?topic=about">About us</a></li>
-            <li><a href="page.html?topic=demo">Get Demo</a></li>
-            <li><a href="page.html?topic=partner">Become a Partner</a></li>
-            <li><a href="page.html?topic=refund-policy">Refund Policy</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-2 col-6 footer-links">
-          <h3>Our Services</h3>
-          <ul>
-            <li><a href="page.html?topic=industries">Industries</a></li>
-            <li><a href="page.html?topic=technologies">Technologies</a></li>
-            <li><a href="page.html?topic=ai-deeptech">AI Solutions</a></li>
-            <li><a href="page.html?topic=digital-marketing">Digital Marketing</a></li>
-            <li><a href="page.html?topic=knowledge-center">Knowledge Center</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
-          <h3>Contact Us</h3>
-          <p>VTZ Building</p>
-          <p>Above Vishal Mart, Visakhapatnam</p>
-          <p class="mt-4"><strong>Phone:</strong> <a href="tel:+917207207064">+91 720720 7064</a></p>
-          <p><strong>Inbox:</strong> <a href="mailto:support@axd.ltd">support@axd.ltd</a></p>
-        </div>
-      </div>
-    </div>
-    <div class="container copyright text-center mt-4">
-      <p>&copy; <span>Copyright</span> <strong class="sitename">AXD</strong> <span>All Rights Reserved</span></p>
-      <div class="credits">Designed &amp; Maintained By <a href="https://axd.ltd">AXD</a></div>
-    </div>
-  </footer>
+  <footer id="footer" class="axd-footer">
+  <div class="axd-shell axd-footer-grid">
+    <div class="axd-footer-brand"><a href="index.html" class="axd-brand" aria-label="AXD Enterprise Solutions home"><img src="assets/img/logo.png" alt="AXD" width="88" height="36" loading="lazy"><span>Enterprise<br>Solutions</span></a><p>AgentX Dynamics builds AI, automation and software for the way businesses work.</p><a href="mailto:support@axd.ltd">support@axd.ltd</a><br><a href="tel:+917207207064">+91 720720 7064</a></div>
+    <div><h2>Solutions</h2><a href="page.html?topic=ai-agents-automation">AI agents &amp; automation</a><a href="page.html?topic=ai-machine-learning">AI &amp; machine learning</a><a href="page.html?topic=web-development">Software development</a><a href="page.html?topic=cloud-devops">Cloud &amp; DevOps</a><a href="page.html?topic=data-analytics">Data &amp; analytics</a><a href="page.html">All solutions</a></div>
+    <div><h2>Company</h2><a href="page.html?topic=about">About AXD</a><a href="page.html?topic=industries">Industries</a><a href="page.html?topic=knowledge-center">Knowledge Center</a><a href="page.html?topic=careers">Careers</a><a href="page.html?topic=partner">Become a partner</a><a href="page.html?topic=refund-policy">Refund policy</a></div>
+    <div><h2>Connect</h2><a href="page.html?topic=demo">AgentX walkthrough</a><a href="page.html?topic=appointment">Project consultation</a><a href="https://www.agentx.lt">Explore AgentX</a><p>VTZ Building, Above Vishal Mart<br>Visakhapatnam, Andhra Pradesh, India</p></div>
+  </div>
+  <div class="axd-shell axd-footer-bottom"><span>&copy; AXD Enterprise Solutions. All rights reserved.</span><span>AgentX Dynamics</span></div>
+</footer>
 
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=20261224-axd" defer></script>
 </body>
 
 </html>
