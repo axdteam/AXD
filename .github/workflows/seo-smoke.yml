@@ -1,0 +1,111 @@
+name: AXD SEO container smoke test
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [seo-static-pilot-20261225]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and boot the production Docker image
+        run: |
+          docker build -t axd-seo-smoke .
+          docker run -d --name axd-seo-smoke -p 127.0.0.1:8080:80 -p 127.0.0.1:3000:3000 axd-seo-smoke
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/health && curl -fsS http://127.0.0.1:3000/health; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8080/health
+          curl -fsS http://127.0.0.1:3000/health
+      - name: Verify routes and initial SEO content
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+          root = ET.parse('sitemap.xml')
+          sitemap = root.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url')
+          assert len(sitemap) == 37
+          for port in [8080,3000]:
+              def get(path, method='GET'):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:{port}{path}', method=method),timeout=10) as r:
+                          return r.status, r.read(), r.headers
+                  except urllib.error.HTTPError as e:
+                      return e.code, e.read(), e.headers
+              for entry in sitemap:
+                  url = urlsplit(entry.find('{http://www.sitemaps.org/schemas/sitemap/0.9}loc').text)
+                  p = url.path + ('?'+url.query if url.query else '')
+                  s,b,h = get(p)
+                  assert s == 200 and get(p,'HEAD')[0] == 200, (port,p,s)
+                  assert h.get('X-Content-Type-Options') == 'nosniff'
+              p = '/page.html?topic=ai-agents-automation'
+              _,b,_ = get(p)
+              assert b'<h1>AI Agents &amp; Automation</h1>' in b
+              assert b'rel="canonical" href="https://axd.ltd/page.html?topic=ai-agents-automation"' in b
+              assert b'Human-in-the-loop' in b and b'mailto:support@axd.ltd' in b
+              assert b'page.html?topic=demo' in b and b'7207207065' not in b and b'assets/js/pages.js' not in b
+              assert get(p+'&utm_source=seo')[1] == b
+              assert get('/rendered-topics/ai-agents-automation.html')[0] == 404
+              assert get('/page.html','POST')[0] == 405
+              assert get('/robots.txt')[0] == 200 and get('/sitemap.xml')[0] == 200
+              print(f'PASS: {len(sitemap)} URLs, GET/HEAD, SEO metadata, UTM, security and assets, port {port}')
+          PY
+      - name: Desktop and mobile browser smoke test
+        shell: bash
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          mkdir -p qa-previews
+          node <<'JS'
+          const { chromium } = require('playwright-core');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true });
+            try {
+              for (const [name, viewport] of [['desktop', {width:1440,height:900}],['mobile',{width:390,height:844}]]) {
+                const page = await browser.newPage({ viewport });
+                const bad = [];
+                page.on('pageerror', e => bad.push(String(e)));
+                page.on('response', r => { if(r.url().startsWith('http://127.0.0.1:8080') && r.status()>=400) bad.push(r.url()+' '+r.status()); });
+                await page.goto('http://127.0.0.1:8080/page.html?topic=ai-agents-automation', {waitUntil:'load'});
+                assert.equal(await page.locator('h1').textContent(), 'AI Agents & Automation');
+                assert(await page.locator('main').isVisible());
+                assert(await page.locator('main a[href="page.html?topic=demo"]').isVisible());
+                assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth+1), 'horizontal overflow');
+                await page.screenshot({path:'qa-previews/'+name+'.png', fullPage:true});
+                if(name==='mobile') {
+                  const toggle=page.locator('.mobile-nav-toggle');
+                  await toggle.click();
+                  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+                  await page.keyboard.press('Escape');
+                  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+                }
+                await page.locator('main a[href="page.html?topic=demo"]').click();
+                await page.waitForURL('**/page.html?topic=demo');
+                assert(await page.locator('h1').isVisible());
+                assert.deepEqual(bad, []);
+                await page.close();
+                console.log('PASS:',name,'layout, menu/CTA and console');
+              }
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Preserve browser screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: axd-seo-browser-qa
+          path: qa-previews/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Show container logs and stop test
+        if: always()
+        run: docker logs axd-seo-smoke || true; docker rm -f axd-seo-smoke || true
