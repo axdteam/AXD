@@ -8,6 +8,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 WORKDIR /usr/share/nginx/html
 COPY index.html page.html 404.html robots.txt sitemap.xml site.webmanifest ./
 COPY assets ./assets
+COPY rendered-topics ./rendered-topics
 
 # Enforce read-only permissions on served static files
 RUN chmod -R a+rX,go-w /usr/share/nginx/html
